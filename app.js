@@ -3,6 +3,7 @@ import {
   MAX_QTY,
   MIN_QTY,
   removeItem,
+  summarize,
   setQuantity,
 } from "./cart.js";
 import { filterProducts } from "./search.js";
@@ -63,7 +64,9 @@ function showProducts(products, addToCart) {
 
 function showCart(products, update) {
   cartList.replaceChildren();
-  summary.textContent = "";
+  const { subtotal, shipping, payable } = summarize(state.cart, products);
+  summary.textContent =
+    `소계 ${priceFormatter.format(subtotal)}원 · 배송비 ${priceFormatter.format(shipping)}원 · 합계 ${priceFormatter.format(payable)}원`;
 
   if (state.cart.length === 0) {
     const emptyMessage = document.createElement("li");
