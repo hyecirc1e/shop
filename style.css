@@ -206,14 +206,24 @@ a {
 
 .product-info button {
   margin-top: 14px;
-  border: 1px solid #d5ded4;
+  border: 1px solid #506956;
   border-radius: 3px;
   padding: 8px 12px;
-  background: #e8eee4;
-  color: #365447;
+  background: #58735f;
+  color: #fff;
   font: inherit;
   font-size: 12px;
   cursor: pointer;
+}
+
+.product-info button:hover {
+  border-color: #455c4a;
+  background: #455c4a;
+}
+
+.product-info button:focus-visible {
+  outline: 3px solid #a7b5a6;
+  outline-offset: 2px;
 }
 
 .status-message {
