@@ -153,10 +153,13 @@ a {
   font-size: 12px;
 }
 
-.product-grid {
+.products {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .product-card {
@@ -199,6 +202,18 @@ a {
   color: #526357;
   font-size: 14px;
   font-weight: 700;
+}
+
+.product-info button {
+  margin-top: 14px;
+  border: 1px solid #d5ded4;
+  border-radius: 3px;
+  padding: 8px 12px;
+  background: #e8eee4;
+  color: #365447;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
 }
 
 .status-message {
@@ -275,7 +290,7 @@ a {
     padding: 68px 0 76px;
   }
 
-  .product-grid {
+  .products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
@@ -286,7 +301,7 @@ a {
 }
 
 @media (max-width: 420px) {
-  .product-grid {
+  .products {
     grid-template-columns: 1fr;
   }
 

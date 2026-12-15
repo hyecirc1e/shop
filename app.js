@@ -1,13 +1,13 @@
-const productList = document.querySelector("#product-list");
+const productList = document.querySelector("#products");
 const productCount = document.querySelector("#product-count");
-const statusMessage = document.querySelector("#products-status");
+const statusMessage = document.querySelector("#message");
 const priceFormatter = new Intl.NumberFormat("ko-KR");
 
 function showProducts(products) {
   productList.replaceChildren();
 
   products.forEach((product) => {
-    const card = document.createElement("article");
+    const card = document.createElement("li");
     card.className = "product-card";
 
     const art = document.createElement("img");
@@ -32,35 +32,63 @@ function showProducts(products) {
     price.className = "product-price";
     price.textContent = `${priceFormatter.format(product.price)}원`;
 
-    info.append(id, name, price);
+    const addButton = document.createElement("button");
+    addButton.type = "button";
+    addButton.textContent = `${product.name} 담기`;
+
+    info.append(id, name, price, addButton);
     card.append(art, info);
     productList.append(card);
   });
 
   productCount.textContent = `총 ${products.length}개`;
-  statusMessage.textContent = "";
+  statusMessage.textContent =
+    products.length === 0 ? "등록된 상품이 없습니다." : "";
 }
 
 async function loadProducts() {
+  let response;
+
   try {
-    const response = await fetch("./products.json");
-
-    if (!response.ok) {
-      throw new Error(`상품 목록을 불러오지 못했습니다. (${response.status})`);
-    }
-
-    const products = await response.json();
-
-    if (!Array.isArray(products)) {
-      throw new Error("상품 목록 형식이 올바르지 않습니다.");
-    }
-
-    showProducts(products);
+    response = await fetch("./products.json");
   } catch (error) {
-    console.error("상품 목록을 불러오는 중 오류가 발생했습니다.", error);
-    statusMessage.textContent =
-      "상품 정보를 새로 불러오지 못했어요. 기본 상품을 표시하고 있어요.";
+    console.error("상품 데이터를 불러오는 중 오류가 발생했습니다.", error);
+    statusMessage.textContent = "상품 데이터를 불러오지 못했습니다.";
+    productCount.textContent = "총 0개";
+    return;
   }
+
+  if (!response.ok) {
+    statusMessage.textContent =
+      `상품 데이터를 불러오지 못했습니다. (HTTP ${response.status})`;
+    productCount.textContent = "총 0개";
+    return;
+  }
+
+  let products;
+  try {
+    products = await response.json();
+  } catch (error) {
+    console.error("상품 데이터를 읽는 중 오류가 발생했습니다.", error);
+    statusMessage.textContent = "상품 데이터를 불러오지 못했습니다.";
+    productCount.textContent = "총 0개";
+    return;
+  }
+
+  if (!Array.isArray(products)) {
+    statusMessage.textContent = "상품 데이터 형식이 올바르지 않습니다.";
+    productCount.textContent = "총 0개";
+    return;
+  }
+
+  showProducts(
+    products.filter(
+      (product) =>
+        product !== null &&
+        Number.isInteger(product.price) &&
+        product.price >= 0,
+    ),
+  );
 }
 
 loadProducts();

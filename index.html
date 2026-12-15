@@ -15,7 +15,7 @@
         <span>바람상점</span>
       </a>
       <nav aria-label="주요 메뉴">
-        <a href="#products">상품 보기</a>
+        <a href="#products-section">상품 보기</a>
       </nav>
     </header>
 
@@ -24,11 +24,11 @@
         <p class="eyebrow">A LITTLE BREEZE FOR YOUR DAY</p>
         <h1>바람상점</h1>
         <p class="hero-copy">바쁜 하루에 작은 여유를 더하는 물건을 소개합니다.</p>
-        <a class="hero-link" href="#products">상품 둘러보기 <span aria-hidden="true">↓</span></a>
+        <a class="hero-link" href="#products-section">상품 둘러보기 <span aria-hidden="true">↓</span></a>
         <span class="hero-decoration" aria-hidden="true">✳</span>
       </section>
 
-      <section class="products-section" id="products" aria-labelledby="products-title">
+      <section class="products-section" id="products-section" aria-labelledby="products-title">
         <div class="section-heading">
           <div>
             <p class="eyebrow">FROM OUR LITTLE SHOP</p>
@@ -36,33 +36,8 @@
           </div>
           <p id="product-count" class="product-count">총 3개</p>
         </div>
-        <p id="products-status" class="status-message" role="status"></p>
-        <div id="product-list" class="product-grid" aria-live="polite">
-          <article class="product-card">
-            <img class="product-art" src="./images/노트.png" alt="노트 상품 사진">
-            <div class="product-info">
-              <p class="product-id">P03</p>
-              <h3 class="product-name">노트</h3>
-              <p class="product-price">5,000원</p>
-            </div>
-          </article>
-          <article class="product-card">
-            <img class="product-art" src="./images/머그컵.png" alt="머그컵 상품 사진">
-            <div class="product-info">
-              <p class="product-id">P01</p>
-              <h3 class="product-name">머그컵</h3>
-              <p class="product-price">12,000원</p>
-            </div>
-          </article>
-          <article class="product-card">
-            <img class="product-art" src="./images/파우치.png" alt="파우치 상품 사진">
-            <div class="product-info">
-              <p class="product-id">P02</p>
-              <h3 class="product-name">파우치</h3>
-              <p class="product-price">18,000원</p>
-            </div>
-          </article>
-        </div>
+        <p id="message" class="status-message" role="status"></p>
+        <ul id="products" class="products" aria-live="polite"></ul>
       </section>
     </main>
 
