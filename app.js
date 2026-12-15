@@ -1,3 +1,10 @@
+import {
+  addItem,
+  MAX_QTY,
+  MIN_QTY,
+  removeItem,
+  setQuantity,
+} from "./cart.js";
 import { filterProducts } from "./search.js";
 
 const productList = document.querySelector("#products");
@@ -5,9 +12,12 @@ const productCount = document.querySelector("#product-count");
 const statusMessage = document.querySelector("#message");
 const searchInput = document.querySelector("#search");
 const resetButton = document.querySelector("#reset");
+const cartList = document.querySelector("#cart");
+const summary = document.querySelector("#summary");
 const priceFormatter = new Intl.NumberFormat("ko-KR");
+const state = { cart: [] };
 
-function showProducts(products) {
+function showProducts(products, addToCart) {
   productList.replaceChildren();
 
   products.forEach((product) => {
@@ -39,6 +49,7 @@ function showProducts(products) {
     const addButton = document.createElement("button");
     addButton.type = "button";
     addButton.textContent = `${product.name} 담기`;
+    addButton.addEventListener("click", () => addToCart(product.id));
 
     info.append(id, name, price, addButton);
     card.append(art, info);
@@ -48,6 +59,57 @@ function showProducts(products) {
   productCount.textContent = `총 ${products.length}개`;
   statusMessage.textContent =
     products.length === 0 ? "등록된 상품이 없습니다." : "";
+}
+
+function showCart(products, update) {
+  cartList.replaceChildren();
+  summary.textContent = "";
+
+  if (state.cart.length === 0) {
+    const emptyMessage = document.createElement("li");
+    emptyMessage.textContent = "장바구니가 비어 있습니다.";
+    cartList.append(emptyMessage);
+    return;
+  }
+
+  state.cart.forEach((item) => {
+    const product = products.find(
+      (candidate) => candidate.id === item.productId,
+    );
+    const cartItem = document.createElement("li");
+
+    const description = document.createElement("span");
+    description.textContent =
+      `${product.name} ${priceFormatter.format(product.price)}원`;
+
+    const quantityId = `cart-quantity-${item.productId}`;
+    const quantityLabel = document.createElement("label");
+    quantityLabel.htmlFor = quantityId;
+    quantityLabel.textContent = `${product.name} 수량`;
+
+    const quantityInput = document.createElement("input");
+    quantityInput.id = quantityId;
+    quantityInput.type = "number";
+    quantityInput.min = String(MIN_QTY);
+    quantityInput.max = String(MAX_QTY);
+    quantityInput.step = "1";
+    quantityInput.value = String(item.quantity);
+    quantityInput.addEventListener("change", () => {
+      update(() =>
+        setQuantity(state.cart, item.productId, Number(quantityInput.value)),
+      );
+    });
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = `${product.name} 삭제`;
+    removeButton.addEventListener("click", () => {
+      update(() => removeItem(state.cart, item.productId));
+    });
+
+    cartItem.append(description, quantityLabel, quantityInput, removeButton);
+    cartList.append(cartItem);
+  });
 }
 
 async function loadProducts() {
@@ -91,11 +153,34 @@ async function loadProducts() {
       Number.isInteger(product.price) &&
       product.price >= 0,
   );
-  showProducts(originalProducts);
+
+  function update(change) {
+    try {
+      state.cart = change();
+    } catch (error) {
+      if (!(error instanceof RangeError)) {
+        throw error;
+      }
+
+      statusMessage.textContent =
+        `${error.message} (1~99 사이의 정수만 입력할 수 있습니다)`;
+      return;
+    }
+
+    statusMessage.textContent = "";
+    showCart(originalProducts, update);
+  }
+
+  const addToCart = (productId) => {
+    update(() => addItem(state.cart, productId, 1));
+  };
+
+  showCart(originalProducts, update);
+  showProducts(originalProducts, addToCart);
 
   searchInput.addEventListener("input", () => {
     const filteredProducts = filterProducts(originalProducts, searchInput.value);
-    showProducts(filteredProducts);
+    showProducts(filteredProducts, addToCart);
 
     if (filteredProducts.length === 0) {
       statusMessage.textContent =
@@ -105,7 +190,7 @@ async function loadProducts() {
 
   resetButton.addEventListener("click", () => {
     searchInput.value = "";
-    showProducts(originalProducts);
+    showProducts(originalProducts, addToCart);
     statusMessage.textContent = "";
   });
 }
