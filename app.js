@@ -1,6 +1,10 @@
+import { filterProducts } from "./search.js";
+
 const productList = document.querySelector("#products");
 const productCount = document.querySelector("#product-count");
 const statusMessage = document.querySelector("#message");
+const searchInput = document.querySelector("#search");
+const resetButton = document.querySelector("#reset");
 const priceFormatter = new Intl.NumberFormat("ko-KR");
 
 function showProducts(products) {
@@ -81,14 +85,29 @@ async function loadProducts() {
     return;
   }
 
-  showProducts(
-    products.filter(
-      (product) =>
-        product !== null &&
-        Number.isInteger(product.price) &&
-        product.price >= 0,
-    ),
+  const originalProducts = products.filter(
+    (product) =>
+      product !== null &&
+      Number.isInteger(product.price) &&
+      product.price >= 0,
   );
+  showProducts(originalProducts);
+
+  searchInput.addEventListener("input", () => {
+    const filteredProducts = filterProducts(originalProducts, searchInput.value);
+    showProducts(filteredProducts);
+
+    if (filteredProducts.length === 0) {
+      statusMessage.textContent =
+        "검색 결과가 없습니다. 검색 초기화를 눌러 전체 상품을 보세요.";
+    }
+  });
+
+  resetButton.addEventListener("click", () => {
+    searchInput.value = "";
+    showProducts(originalProducts);
+    statusMessage.textContent = "";
+  });
 }
 
 loadProducts();
