@@ -7,6 +7,7 @@ import {
   setQuantity,
 } from "./cart.js";
 import { filterProducts } from "./search.js";
+import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
 const productCount = document.querySelector("#product-count");
@@ -156,6 +157,8 @@ async function loadProducts() {
       Number.isInteger(product.price) &&
       product.price >= 0,
   );
+  const { cart, warning } = loadCart(localStorage, originalProducts);
+  state.cart = cart;
 
   function update(change) {
     try {
@@ -170,6 +173,7 @@ async function loadProducts() {
       return;
     }
 
+    saveCart(localStorage, state.cart);
     statusMessage.textContent = "";
     showCart(originalProducts, update);
   }
@@ -180,6 +184,9 @@ async function loadProducts() {
 
   showCart(originalProducts, update);
   showProducts(originalProducts, addToCart);
+  if (warning) {
+    statusMessage.textContent = warning;
+  }
 
   searchInput.addEventListener("input", () => {
     const filteredProducts = filterProducts(originalProducts, searchInput.value);
