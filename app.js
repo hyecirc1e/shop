@@ -33,6 +33,15 @@ const cartMainOrder = document.querySelector("#cart-main-order");
 const checkoutDialog = document.querySelector("#checkout-dialog");
 const checkoutClose = document.querySelector("#checkout-close");
 const paymentMethodOptions = document.querySelectorAll(".payment-method-option");
+const discountDialog = document.querySelector("#discount-dialog");
+const discountClose = document.querySelector("#discount-close");
+const discountProductImage = document.querySelector("#discount-product-image");
+const discountRate = document.querySelector("#discount-rate");
+const discountProductName = document.querySelector("#discount-product-name");
+const discountOriginalPrice = document.querySelector(
+  "#discount-original-price",
+);
+const discountSalePrice = document.querySelector("#discount-sale-price");
 const priceFormatter = new Intl.NumberFormat("ko-KR");
 const state = { cart: [] };
 
@@ -54,6 +63,7 @@ cartPopup.addEventListener("close", () => {
 cartPopupOrder.addEventListener("click", () => checkoutDialog.showModal());
 cartMainOrder.addEventListener("click", () => checkoutDialog.showModal());
 checkoutClose.addEventListener("click", () => checkoutDialog.close());
+discountClose.addEventListener("click", () => discountDialog.close());
 paymentMethodOptions.forEach((option) => {
   option.addEventListener("click", () => {
     paymentMethodOptions.forEach((paymentOption) => {
@@ -92,7 +102,24 @@ function showProducts(products, addToCart) {
 
     const price = document.createElement("p");
     price.className = "product-price";
-    price.textContent = `${priceFormatter.format(product.price)}원`;
+    const currentPrice = document.createElement("strong");
+    currentPrice.textContent = `${priceFormatter.format(product.price)}원`;
+    if (
+      Number.isInteger(product.originalPrice) &&
+      Number.isInteger(product.discountRate) &&
+      product.originalPrice > product.price
+    ) {
+      price.classList.add("product-price-discount");
+      const badge = document.createElement("span");
+      badge.className = "discount-badge";
+      badge.textContent = `${product.discountRate}% 할인`;
+      const originalPrice = document.createElement("del");
+      originalPrice.textContent =
+        `${priceFormatter.format(product.originalPrice)}원`;
+      price.append(badge, originalPrice, currentPrice);
+    } else {
+      price.append(currentPrice);
+    }
 
     const addButton = document.createElement("button");
     addButton.type = "button";
@@ -233,6 +260,33 @@ function restoreCartFocus(controlId, container, fallback) {
   (container.querySelector(".cart-item-remove") ?? fallback).focus();
 }
 
+function showDiscountPopup(products) {
+  const sessionKey = "baram-discount-popup-shown";
+  if (sessionStorage.getItem(sessionKey) === "true") {
+    return;
+  }
+
+  const product = products.find((candidate) => candidate.id === "P04");
+  if (
+    !product ||
+    !Number.isInteger(product.originalPrice) ||
+    !Number.isInteger(product.discountRate)
+  ) {
+    statusMessage.textContent = "할인 상품 정보를 불러오지 못했습니다.";
+    return;
+  }
+
+  discountProductImage.src = product.image;
+  discountProductImage.alt = `${product.name} 상품 사진`;
+  discountRate.textContent = `${product.discountRate}% 할인`;
+  discountProductName.textContent = product.name;
+  discountOriginalPrice.textContent =
+    `${priceFormatter.format(product.originalPrice)}원`;
+  discountSalePrice.textContent = `${priceFormatter.format(product.price)}원`;
+  sessionStorage.setItem(sessionKey, "true");
+  discountDialog.showModal();
+}
+
 function showCart(products, update) {
   const focusedPopupControlId =
     cartPopup.open && cartPopup.contains(document.activeElement)
@@ -364,6 +418,7 @@ async function loadProducts() {
   if (warning) {
     statusMessage.textContent = warning;
   }
+  showDiscountPopup(originalProducts);
 
   searchInput.addEventListener("input", () => {
     const filteredProducts = filterProducts(originalProducts, searchInput.value);

@@ -210,6 +210,33 @@ a {
   font-weight: 700;
 }
 
+.product-price-discount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.product-price-discount del {
+  color: #8a938c;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.product-price-discount > strong {
+  color: #a63e47;
+}
+
+.discount-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: #f7e5e3;
+  color: #a63e47;
+  font-size: 11px;
+  font-weight: 700;
+}
+
 .product-info button {
   min-height: 44px;
   margin-top: 14px;
@@ -678,6 +705,108 @@ a {
   text-align: center;
 }
 
+.discount-dialog {
+  width: min(520px, calc(100vw - 32px));
+  border: 1px solid #e0e5de;
+  border-radius: 14px;
+  padding: 28px;
+  background: #fffefa;
+  box-shadow: 0 14px 40px rgb(35 51 45 / 24%);
+  color: #23332d;
+}
+
+.discount-dialog::backdrop {
+  background: rgb(35 51 45 / 38%);
+}
+
+.discount-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.discount-dialog-header .eyebrow {
+  margin: 0;
+}
+
+.discount-dialog-header button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f8f6f0;
+  color: #526357;
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.discount-dialog-header button:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
+}
+
+.discount-dialog h2 {
+  margin: 8px 0 20px;
+  font-size: 24px;
+}
+
+.discount-product {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-radius: 10px;
+  padding: 16px;
+  background: #f8f6f0;
+}
+
+.discount-product img {
+  width: 112px;
+  height: 112px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  background: #f0eee6;
+  object-fit: cover;
+}
+
+.discount-product-details {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.discount-product-details h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.discount-prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.discount-prices del {
+  color: #8a938c;
+  font-size: 14px;
+}
+
+.discount-prices strong {
+  color: #a63e47;
+  font-size: 24px;
+}
+
+.discount-note {
+  margin: 18px 0 0;
+  color: #66746a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
 .status-message {
   margin: 36px 0 0;
   color: #778078;
@@ -776,6 +905,25 @@ a {
   .cart-popup {
     right: 16px;
     bottom: 80px;
+  }
+
+  .discount-dialog {
+    padding: 20px;
+  }
+
+  .discount-product {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .discount-product img {
+    width: 84px;
+    height: 84px;
+  }
+
+  .discount-prices strong {
+    font-size: 20px;
   }
 }
 

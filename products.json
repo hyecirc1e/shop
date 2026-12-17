@@ -2,7 +2,7 @@
   { "id": "P01", "name": "머그컵", "price": 12000, "image": "./images/머그컵.png" },
   { "id": "P02", "name": "파우치", "price": 18000, "image": "./images/파우치.png" },
   { "id": "P03", "name": "노트", "price": 5000, "image": "./images/노트.png" },
-  { "id": "P04", "name": "커트러리", "price": 24000, "image": "./images/커트러리.png" },
+  { "id": "P04", "name": "커트러리", "price": 19200, "originalPrice": 24000, "discountRate": 20, "image": "./images/커트러리.png" },
   { "id": "P05", "name": "접시", "price": 7000, "image": "./images/접시.png" },
   { "id": "P06", "name": "베개 커버", "price": 12000, "image": "./images/베개커버.png" }
 ]

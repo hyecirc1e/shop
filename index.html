@@ -178,5 +178,33 @@
         <button class="checkout-submit" type="button" disabled>결제하기</button>
       </div>
     </dialog>
+
+    <dialog
+      id="discount-dialog"
+      class="discount-dialog"
+      aria-labelledby="discount-title"
+    >
+      <div class="discount-dialog-header">
+        <p class="eyebrow">WELCOME OFFER</p>
+        <button id="discount-close" type="button" aria-label="할인 안내 닫기">
+          ×
+        </button>
+      </div>
+      <h2 id="discount-title">접속 기념 할인</h2>
+      <div class="discount-product">
+        <img id="discount-product-image" alt="">
+        <div class="discount-product-details">
+          <span id="discount-rate" class="discount-badge"></span>
+          <h3 id="discount-product-name"></h3>
+          <div class="discount-prices">
+            <del id="discount-original-price"></del>
+            <strong id="discount-sale-price"></strong>
+          </div>
+        </div>
+      </div>
+      <p class="discount-note">
+        할인 가격은 상품 목록과 장바구니 합계에 반영됩니다.
+      </p>
+    </dialog>
   </body>
 </html>
