@@ -69,15 +69,16 @@ npm.cmd test
 
 ## 배포
 
-배포 주소: [https://hyecirc1e.github.io/shop/](https://hyecirc1e.github.io/shop/)
+GitHub Pages 배포 주소: [https://hyecirc1e.github.io/shop/](https://hyecirc1e.github.io/shop/)
 
-요청된 배포 대상은 Azure Static Web Apps이지만, 현재 `.github/workflows`에는 Azure 배포 파일이 없습니다. 확인되는 [ci.yml](.github/workflows/ci.yml)은 GitHub Pages에 배포하며, 업로드 경로는 `.`입니다. 따라서 Azure Static Web Apps의 실제 설정값은 다음과 같습니다.
+현재 [ci.yml](.github/workflows/ci.yml)은 GitHub Pages에 배포하며, 업로드 경로는 저장소 맨 위 폴더인 `.`입니다. 이 파일은 Azure Static Web Apps 설정을 사용하지 않습니다. 따라서 아래 Azure 전용 설정은 이 워크플로에 없습니다.
 
 | 설정 | 값 |
 | --- | --- |
-| 앱 위치 (`app_location`) | 확인 필요 |
-| 출력 위치 (`output_location`) | 확인 필요 |
-| 빌드 건너뛰기 (`skip_app_build`) | 확인 필요 |
+| 앱 위치 (`app_location`) | 설정 없음 |
+| 출력 위치 (`output_location`) | 설정 없음 |
+| 빌드 건너뛰기 (`skip_app_build`) | 설정 없음 |
+| GitHub Pages 업로드 경로 (`path`) | `.` |
 
 ## 장애 사례
 
