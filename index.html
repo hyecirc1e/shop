@@ -46,7 +46,28 @@
         <section class="cart-section" aria-labelledby="cart-title">
           <h2 id="cart-title">장바구니</h2>
           <ul id="cart"></ul>
-          <p id="summary"></p>
+          <dl class="cart-summary main-cart-summary">
+            <div>
+              <dt>소계</dt>
+              <dd id="cart-main-subtotal">0원</dd>
+            </div>
+            <div>
+              <dt>배송비</dt>
+              <dd id="cart-main-shipping">0원</dd>
+            </div>
+            <div class="cart-summary-total">
+              <dt>합계</dt>
+              <dd id="cart-main-payable">0원</dd>
+            </div>
+          </dl>
+          <button
+            id="cart-main-order"
+            class="cart-order-button cart-main-order"
+            type="button"
+            disabled
+          >
+            주문하기
+          </button>
         </section>
       </section>
     </main>
@@ -58,5 +79,104 @@
       </a>
       <p>일상에 산뜻한 바람을, 바람상점</p>
     </footer>
+
+    <button
+      id="cart-popup-toggle"
+      class="cart-popup-toggle"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="cart-popup"
+      aria-expanded="false"
+    >
+      장바구니 <span id="cart-item-count">0</span>
+    </button>
+    <dialog id="cart-popup" class="cart-popup" aria-labelledby="cart-popup-title">
+      <div class="cart-popup-header">
+        <h2 id="cart-popup-title">장바구니</h2>
+        <button id="cart-popup-close" type="button">닫기</button>
+      </div>
+      <ul id="cart-popup-items" aria-live="polite"></ul>
+      <p id="cart-popup-message" class="cart-popup-message" role="status"></p>
+      <dl class="cart-summary cart-popup-summary">
+        <div>
+          <dt>소계</dt>
+          <dd id="cart-popup-subtotal">0원</dd>
+        </div>
+        <div>
+          <dt>배송비</dt>
+          <dd id="cart-popup-shipping">0원</dd>
+        </div>
+        <div class="cart-summary-total">
+          <dt>합계</dt>
+          <dd id="cart-popup-payable">0원</dd>
+        </div>
+      </dl>
+      <button
+        id="cart-popup-order"
+        class="cart-order-button cart-popup-order"
+        type="button"
+        disabled
+      >
+        주문하기
+      </button>
+    </dialog>
+
+    <dialog
+      id="checkout-dialog"
+      class="checkout-dialog"
+      aria-labelledby="checkout-title"
+    >
+      <div class="checkout-dialog-header">
+        <h2 id="checkout-title">주문 정보</h2>
+        <button id="checkout-close" type="button">닫기</button>
+      </div>
+      <div class="checkout-form">
+        <div class="checkout-fields">
+          <label for="checkout-name">이름</label>
+          <input id="checkout-name" name="name" autocomplete="name">
+          <label for="checkout-address">주소</label>
+          <input
+            id="checkout-address"
+            name="address"
+            autocomplete="street-address"
+          >
+          <label for="checkout-contact">연락처</label>
+          <input
+            id="checkout-contact"
+            name="contact"
+            type="tel"
+            autocomplete="tel"
+          >
+        </div>
+        <fieldset class="checkout-payment">
+          <legend>결제 방식</legend>
+          <div class="checkout-payment-options">
+            <button
+              class="payment-method-option"
+              type="button"
+              aria-pressed="false"
+            >
+              카드
+            </button>
+            <button
+              class="payment-method-option"
+              type="button"
+              aria-pressed="false"
+            >
+              무통장 입금
+            </button>
+            <button
+              class="payment-method-option"
+              type="button"
+              aria-pressed="false"
+            >
+              휴대폰
+            </button>
+          </div>
+        </fieldset>
+        <p class="checkout-note">결제 기능은 아직 준비 중입니다.</p>
+        <button class="checkout-submit" type="button" disabled>결제하기</button>
+      </div>
+    </dialog>
   </body>
 </html>
